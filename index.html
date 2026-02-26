@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YieldBank Dashboard | Brian Wesson</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body { font-family: 'Roboto', sans-serif; margin:0; background:#f4f6f8; color:#0d1b2a; }
+  header { background:#0d1b2a; color:white; padding:20px 40px; display:flex; justify-content:space-between; align-items:center;}
+  header h1 { margin:0; font-size:26px; font-weight:700; }
+  header span { font-weight:400; font-size:14px; }
+  main { padding:40px; }
+  .container { display:grid; grid-template-columns:1fr 2fr; gap:40px; }
+  .card { background:white; border-radius:12px; padding:25px; box-shadow:0 4px 12px rgba(0,0,0,0.08); }
+  .card h2 { font-size:20px; font-weight:700; margin-top:0; }
+  .balance { font-size:36px; font-weight:700; margin:15px 0; color:#0d1b2a; }
+  .interest { font-size:18px; color:#22c55e; }
+  table { width:100%; border-collapse:collapse; margin-top:20px; }
+  th, td { text-align:left; padding:12px 10px; }
+  th { background:#0d1b2a; color:white; font-weight:700; }
+  tr:nth-child(even) { background:#f4f6f8; }
+  .ticker { font-family:monospace; font-size:20px; margin-top:10px; background:#e0e5ec; padding:12px 20px; border-radius:8px; }
+  .chart-container { margin-top:30px; height:250px; background:#e9eff5; border-radius:12px; padding:10px; }
+  .btn { background:#0d1b2a; color:white; padding:10px 18px; border-radius:8px; text-decoration:none; display:inline-block; margin-top:15px; font-weight:700; transition:0.3s; }
+  .btn:hover { background:#1b2a42; }
+  .explanation { margin-top:30px; padding:20px; background:#f1f5f9; border-radius:12px; line-height:1.6; max-height:700px; overflow-y:auto; }
+  footer { text-align:center; padding:20px; color:#667085; margin-top:40px; font-size:14px; }
+  .fdic-badge { display:inline-block; margin-top:10px; background:#22c55e; color:white; padding:5px 10px; border-radius:6px; font-weight:700; font-size:14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>YieldBank</h1>
+  <span>Investor Demo | Brian Wesson</span>
+</header>
+
+<main>
+<div class="container">
+
+  <!-- Left Column: Summary -->
+  <div>
+    <div class="card">
+      <h2>Total Deposits</h2>
+      <div class="balance" id="totalDeposits">$5,000,000.00</div>
+      <div class="interest">Interest Accrued (Annualized): $220,000</div>
+      <div class="ticker" id="ticker">$0.0000/sec</div>
+      <div class="fdic-badge">FDIC Insured via Partner Bank</div>
+    </div>
+
+    <div class="card">
+      <h2>Projected Earnings</h2>
+      <table>
+        <tr><th>Period</th><th>Earnings</th></tr>
+        <tr><td>6 Months</td><td>$110,000</td></tr>
+        <tr><td>1 Year</td><td>$220,000</td></tr>
+        <tr><td>2 Years</td><td>$440,000</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Right Column: Portfolio & Explanation -->
+  <div>
+    <div class="card">
+      <h2>Deposit Products / Portfolio</h2>
+      <table>
+        <tr><th>Product</th><th>APY</th><th>Limits</th></tr>
+        <tr><td>Standard</td><td>2.5%</td><td>$50k max</td></tr>
+        <tr><td>Premium</td><td>3.5%</td><td>$500k max</td></tr>
+        <tr><td>Special Purpose</td><td>1.8%</td><td>No limit</td></tr>
+      </table>
+
+      <div class="chart-container">
+        <canvas id="interestChart"></canvas>
+      </div>
+
+      <a class="btn" href="#">Simulate Deposit / Payout</a>
+
+      <div class="explanation">
+        <h3>How YieldBank Works</h3>
+        <div class="card">
+  <h2>How YieldBank Works</h2>
+  <p>
+    Customers begin by depositing their funds into YieldBank, selecting from a variety of carefully designed deposit products tailored to different financial goals. Each product has specific terms, including APY, limits, and payout schedules. By choosing a deposit product, customers are essentially deciding how they want to invest their money safely, while enjoying the benefits of a professional, bank-backed platform. Whether it’s a small $10 deposit or hundreds of thousands of dollars, every deposit contributes to the pooled fund that generates yield.
+  </p>
+  <p>
+    All customer deposits are pooled into a single, fully FDIC-insured account held at YieldBank’s partner bank. This FBO (For Benefit Of) account ensures that customer funds remain fully protected at all times. Pooling funds maximizes the bank’s ability to generate interest, allowing even small deposits to contribute meaningfully to overall yield. It also allows for precise tracking of individual customer balances, making interest calculations accurate and transparent.
+  </p>
+  <p>
+    The partner bank invests the pooled funds in safe, interest-bearing instruments according to federal regulations. This is where the money “works” — generating yield that becomes the return customers receive. YieldBank does not take risk on the principal; the bank’s yield generation ensures that deposits grow in a predictable, regulated manner. This professional approach allows YieldBank to offer competitive returns while maintaining full compliance and safety.
+  </p>
+  <p>
+    As interest is generated, YieldBank allocates it to each customer based on their balance, chosen deposit product, and agreed APY. Interest is calculated in real time and displayed live on the dashboard, giving customers an investment-style experience. Customers can also choose flexible allocation options, including immediate distribution or reinvestment for compounding.
+  </p>
+  <p>
+    YieldBank provides customers with real-time dashboards and interactive charts, showing interest accumulation per deposit, per product tier, and overall portfolio growth. Monthly statements, downloadable reports, and clear visualizations ensure customers feel informed and in control of their investments.
+  </p>
+  <p>
+    Interest can be distributed according to the customer’s preference — monthly, quarterly, semi-annual, or annual payouts. Automated reinvestment options allow earned interest to compound for long-term growth strategies, creating a true investment-like experience while principal remains safe.
+  </p>
+  <p>
+    Every deposit is fully FDIC-insured, and YieldBank maintains strict compliance with all banking regulations. This provides customers with a safe, bank-backed investment environment where their funds can grow reliably without unnecessary risk.
+  </p>
+  <p>
+    YieldBank earns revenue by efficiently managing pooled deposits, platform fees, or a share of interest spread — all while maintaining a transparent and customer-first experience. This ensures profitability while continuously improving the platform and scaling to handle many customers safely.
+  </p>
+  <p>
+    Brian Wesson, the founder and owner of YieldBank, has designed the platform to combine the security of traditional banking with the sophistication of modern investment platforms. Every feature, from real-time interest tracking to FBO pooling and professional reporting, reflects Brian Wesson’s commitment to transparency, growth, and long-term customer success.
+  </p>
+</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<footer>
+&copy; 2026 YieldBank | Brian Wesson, Founder & Owner
+</footer>
+
+<script>
+const tickerEl = document.getElementById("ticker");
+let totalDeposits = 5000000;
+let annualYield = 0.044;
+let tickerBalance = 0;
+let lastUpdate = Date.now();
+
+function updateTicker() {
+  const now = Date.now();
+  const deltaSeconds = (now - lastUpdate)/1000;
+  lastUpdate = now;
+  const interestPerSec = totalDeposits * annualYield / (365*24*60*60);
+  tickerBalance += interestPerSec * deltaSeconds;
+  tickerEl.textContent = "$" + tickerBalance.toFixed(4) + "/sec";
+  requestAnimationFrame(updateTicker);
+}
+
+requestAnimationFrame(updateTicker);
+
+const ctx = document.getElementById('interestChart').getContext('2d');
+const interestChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+        datasets: [{
+            label: 'Interest Earned',
+            data: [18000, 36000, 58000, 90000, 120000, 150000],
+            borderColor: '#22c55e',
+            backgroundColor: 'rgba(34,197,94,0.1)',
+            fill:true,
+            tension:0.3
+        }]
+    },
+    options: {
+        responsive:true,
+        plugins: { legend:{display:false} },
+        scales: {
+            y: { beginAtZero:true, ticks:{callback: value => '$'+value.toLocaleString()} }
+        }
+    }
+});
+</script>
+
+</body>
+</html>
